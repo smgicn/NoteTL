@@ -3221,3 +3221,166 @@ html.is-authenticated #authGateOverlay {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================================
+   DASHBOARD JADWAL SHIFTING (EXCEL COPY-PASTE)
+   ========================================================================== */
+.dashboard-shifting-section {
+    margin-top: 32px;
+}
+
+.shifting-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.shifting-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.shifting-section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.shifting-meta-badge {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: #F1F5F9;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.shifting-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.shifting-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.shifting-card-banner {
+    padding: 12px 18px;
+    background: #F8FAFC;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.shifting-table-scroll-wrap {
+    width: 100%;
+    overflow: auto;
+    max-height: 540px;
+    background: #FFFFFF;
+}
+
+.shift-excel-table {
+    border-collapse: collapse;
+    width: auto;
+    min-width: 100%;
+    font-size: 0.83rem;
+    font-family: 'Inter', Calibri, Arial, sans-serif;
+    empty-cells: show;
+}
+
+.shift-excel-table th,
+.shift-excel-table td {
+    border: 1px solid #CBD5E1;
+    padding: 7px 11px;
+    white-space: nowrap;
+    vertical-align: middle;
+    min-width: 34px;
+    height: 30px;
+}
+
+.shift-excel-table td p,
+.shift-excel-table th p,
+.shift-excel-table td div,
+.shift-excel-table th div {
+    margin: 0;
+}
+
+.shifting-empty-state {
+    padding: 40px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.shifting-empty-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #F0FDF4;
+    color: #16A34A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+}
+
+.shift-paste-editor {
+    min-height: 220px;
+    max-height: 420px;
+    overflow: auto;
+    background: #FFFFFF;
+    border: 1.5px dashed #94A3B8;
+    border-radius: var(--radius-md);
+    padding: 12px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    font-size: 0.85rem;
+}
+
+.shift-paste-editor:focus {
+    border-color: var(--primary);
+    border-style: solid;
+    box-shadow: 0 0 0 3px rgba(10, 102, 255, 0.12);
+}
+
+.shift-paste-editor[data-empty="true"]::before {
+    content: attr(data-placeholder);
+    color: var(--text-muted);
+    font-style: italic;
+    display: block;
+    padding: 40px 16px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.shift-paste-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
