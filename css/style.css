@@ -2857,8 +2857,8 @@ html.is-authenticated #authGateOverlay {
 
 .folders-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
 }
 
 .folders-empty-card {
@@ -2896,22 +2896,31 @@ html.is-authenticated #authGateOverlay {
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    cursor: pointer;
     transition: var(--transition);
 }
 
 .folder-card:hover {
     box-shadow: var(--shadow-md);
     transform: translateY(-2px);
+    border-color: var(--folder-color, var(--primary));
 }
 
 .folder-card-header {
-    padding: 16px 18px;
+    padding: 16px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    border-bottom: 1px solid var(--border-color);
     background: var(--folder-bg-soft, #F8FAFC);
+}
+
+.folder-detail-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 360px;
+    overflow-y: auto;
 }
 
 .folder-header-left {

@@ -1475,6 +1475,43 @@
         </div>
     </div>
 
+    <!-- 5B. DETAIL TAUTAN DI DALAM FOLDER MODAL -->
+    <div class="modal-overlay" id="folderDetailModal">
+        <div class="modal-container modal-md" style="max-width: 600px;">
+            <div class="modal-header" id="folderDetailModalHeader">
+                <div class="modal-title" style="min-width: 0; flex: 1;">
+                    <div class="folder-icon-badge" id="folderDetailIconBadge">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                    <div style="min-width: 0; flex: 1;">
+                        <div id="folderDetailModalTitle" style="font-size: 1.15rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Nama Folder</div>
+                        <div id="folderDetailCountMeta" style="font-size: 0.78rem; color: var(--text-muted); font-weight: 500;">0 Tautan Eksternal</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <button type="button" class="folder-action-btn" id="btnDetailEditFolder" title="Ubah Nama &amp; Warna Folder">
+                        <i class="fa-solid fa-palette"></i>
+                    </button>
+                    <button type="button" class="modal-close-btn" data-close-modal="folderDetailModal">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body" style="padding: 20px 24px;">
+                <div id="folderDetailLinksList" class="folder-detail-links-list">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+            <div class="modal-footer" style="justify-content: space-between;">
+                <button type="button" class="btn btn-primary btn-sm" id="btnDetailAddLink">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Tambah Link Eksternal</span>
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" data-close-modal="folderDetailModal">Tutup</button>
+            </div>
+        </div>
+    </div>
+
     <!-- 6. TAMBAH / EDIT FOLDER LINK EKSTERNAL MODAL -->
     <div class="modal-overlay" id="folderModal">
         <div class="modal-container modal-sm" style="max-width: 500px;">
@@ -1685,6 +1722,7 @@
             selectedFolderColor: '#0A66FF',
             activeFolderIdForLink: null,
             editingLinkId: null,
+            openedFolderId: null,
             pendingFolderDelete: null
         };
 
@@ -2007,6 +2045,12 @@
             }
 
             renderDashboardFolders();
+            if (state.openedFolderId) {
+                var detailModal = document.getElementById('folderDetailModal');
+                if (detailModal && detailModal.classList.contains('active')) {
+                    renderFolderDetailModal(state.openedFolderId);
+                }
+            }
             if (notifyMsg) {
                 showToast(notifyMsg, 'success');
             }
@@ -2026,7 +2070,7 @@
                 grid.innerHTML = '<div class="folders-empty-card">' +
                     '<div class="folders-empty-icon"><i class="fa-solid fa-folder-plus"></i></div>' +
                     '<h3 style="font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin: 0;">Belum ada folder link eksternal</h3>' +
-                    '<p style="font-size: 0.86rem; color: var(--text-secondary); max-width: 440px; margin: 0 0 8px;">Buat folder seperti <strong>Team Leader</strong> atau <strong>Inbound</strong> untuk menyimpan tautan eksternal penting dan memberi warna khusus pada tiap folder.</p>' +
+                    '<p style="font-size: 0.86rem; color: var(--text-secondary); max-width: 440px; margin: 0 0 8px;">Buat folder seperti <strong>Team Leader</strong>, <strong>Inbound</strong>, atau <strong>BO</strong> untuk menyimpan tautan eksternal penting dan memberi warna khusus pada tiap folder.</p>' +
                     '<button type="button" class="btn btn-primary btn-sm" id="btnAddFolderEmpty">' +
                         '<i class="fa-solid fa-folder-plus"></i> <span>Buat Folder Pertama</span>' +
                     '</button>' +
@@ -2039,41 +2083,13 @@
                 var bgSoft = hexToRgba(color, 0.08);
                 var bgIcon = hexToRgba(color, 0.14);
                 var borderSoft = hexToRgba(color, 0.35);
-                var links = Array.isArray(folder.links) ? folder.links : [];
 
-                var linksHtml = '';
-                if (links.length === 0) {
-                    linksHtml = '<div class="folder-links-empty">' +
-                        '<i class="fa-solid fa-link-slash" style="margin-right: 6px; opacity: 0.7;"></i>' +
-                        'Belum ada link eksternal di folder ini.' +
-                    '</div>';
-                } else {
-                    linksHtml = links.map(function (link) {
-                        var safeHref = sanitizeExternalUrl(link.url) || '#';
-                        var displayHost = safeHref.replace(/^https?:\/\//i, '');
-                        return '<div class="folder-link-item">' +
-                            '<a href="' + escapeHtml(safeHref) + '" target="_blank" rel="noopener noreferrer" class="folder-link-anchor" title="Buka ' + escapeHtml(safeHref) + '">' +
-                                '<div class="folder-link-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>' +
-                                '<div class="folder-link-text">' +
-                                    '<span class="folder-link-name">' + escapeHtml(link.name) + '</span>' +
-                                    '<span class="folder-link-url">' + escapeHtml(displayHost) + '</span>' +
-                                '</div>' +
-                            '</a>' +
-                            '<div class="folder-link-actions">' +
-                                '<button type="button" class="folder-link-mini-btn" data-folder-action="edit-link" data-folder-id="' + escapeHtml(folder.id) + '" data-link-id="' + escapeHtml(link.id) + '" title="Edit Link"><i class="fa-regular fa-pen-to-square"></i></button>' +
-                                '<button type="button" class="folder-link-mini-btn danger" data-folder-action="delete-link" data-folder-id="' + escapeHtml(folder.id) + '" data-link-id="' + escapeHtml(link.id) + '" title="Hapus Link"><i class="fa-solid fa-xmark"></i></button>' +
-                            '</div>' +
-                        '</div>';
-                    }).join('');
-                }
-
-                return '<div class="folder-card" style="--folder-color: ' + color + '; --folder-bg-soft: ' + bgSoft + '; --folder-bg-icon: ' + bgIcon + '; --folder-border-soft: ' + borderSoft + ';">' +
+                return '<div class="folder-card" data-folder-action="open-folder" data-folder-id="' + escapeHtml(folder.id) + '" title="Klik untuk melihat tautan di folder ' + escapeHtml(folder.name) + '" style="--folder-color: ' + color + '; --folder-bg-soft: ' + bgSoft + '; --folder-bg-icon: ' + bgIcon + '; --folder-border-soft: ' + borderSoft + ';">' +
                     '<div class="folder-card-header">' +
                         '<div class="folder-header-left">' +
                             '<div class="folder-icon-badge"><i class="fa-solid fa-folder"></i></div>' +
                             '<div class="folder-title-group">' +
-                                '<div class="folder-name" title="' + escapeHtml(folder.name) + '">' + escapeHtml(folder.name) + '</div>' +
-                                '<div class="folder-meta">' + links.length + ' Link Eksternal</div>' +
+                                '<div class="folder-name">' + escapeHtml(folder.name) + '</div>' +
                             '</div>' +
                         '</div>' +
                         '<div class="folder-header-actions">' +
@@ -2085,11 +2101,74 @@
                             '</button>' +
                         '</div>' +
                     '</div>' +
-                    '<div class="folder-card-body">' + linksHtml + '</div>' +
-                    '<div class="folder-card-footer">' +
-                        '<button type="button" class="btn-folder-add-link" data-folder-action="add-link" data-folder-id="' + escapeHtml(folder.id) + '">' +
-                            '<i class="fa-solid fa-plus"></i> <span>Tambah Link Eksternal</span>' +
-                        '</button>' +
+                '</div>';
+            }).join('');
+        }
+
+        function openFolderDetailModal(folderId) {
+            state.openedFolderId = folderId;
+            renderFolderDetailModal(folderId);
+            var modal = document.getElementById('folderDetailModal');
+            if (modal) modal.classList.add('active');
+        }
+
+        function renderFolderDetailModal(folderId) {
+            var modal = document.getElementById('folderDetailModal');
+            var folder = (state.linkFolders || []).find(function (f) { return f.id === folderId; });
+            if (!folder) {
+                if (modal) modal.classList.remove('active');
+                state.openedFolderId = null;
+                return;
+            }
+
+            var color = sanitizeFolderColor(folder.color);
+            var bgSoft = hexToRgba(color, 0.08);
+            var bgIcon = hexToRgba(color, 0.14);
+            var borderSoft = hexToRgba(color, 0.35);
+
+            var headerEl = document.getElementById('folderDetailModalHeader');
+            var iconBadge = document.getElementById('folderDetailIconBadge');
+            var titleEl = document.getElementById('folderDetailModalTitle');
+            var countEl = document.getElementById('folderDetailCountMeta');
+            var listEl = document.getElementById('folderDetailLinksList');
+
+            if (headerEl) {
+                headerEl.style.background = bgSoft;
+                headerEl.style.borderTop = '4px solid ' + color;
+            }
+            if (iconBadge) {
+                iconBadge.style.background = bgIcon;
+                iconBadge.style.color = color;
+                iconBadge.style.borderColor = borderSoft;
+            }
+            if (titleEl) titleEl.textContent = folder.name;
+
+            var links = Array.isArray(folder.links) ? folder.links : [];
+            if (countEl) countEl.textContent = links.length + ' Tautan Eksternal';
+
+            if (!listEl) return;
+            if (links.length === 0) {
+                listEl.innerHTML = '<div class="folder-links-empty">' +
+                    '<i class="fa-solid fa-link-slash" style="margin-right: 6px; opacity: 0.7;"></i>' +
+                    'Belum ada tautan yang ditambahkan di folder ini. Klik tombol <strong>+ Tambah Link Eksternal</strong> di bawah.' +
+                '</div>';
+                return;
+            }
+
+            listEl.innerHTML = links.map(function (link) {
+                var safeHref = sanitizeExternalUrl(link.url) || '#';
+                var displayHost = safeHref.replace(/^https?:\/\//i, '');
+                return '<div class="folder-link-item" style="--folder-color: ' + color + '; --folder-bg-icon: ' + bgIcon + ';">' +
+                    '<a href="' + escapeHtml(safeHref) + '" target="_blank" rel="noopener noreferrer" class="folder-link-anchor" title="Buka ' + escapeHtml(safeHref) + '">' +
+                        '<div class="folder-link-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>' +
+                        '<div class="folder-link-text">' +
+                            '<span class="folder-link-name">' + escapeHtml(link.name) + '</span>' +
+                            '<span class="folder-link-url">' + escapeHtml(displayHost) + '</span>' +
+                        '</div>' +
+                    '</a>' +
+                    '<div class="folder-link-actions">' +
+                        '<button type="button" class="folder-link-mini-btn" data-folder-action="edit-link" data-folder-id="' + escapeHtml(folder.id) + '" data-link-id="' + escapeHtml(link.id) + '" title="Edit Link"><i class="fa-regular fa-pen-to-square"></i></button>' +
+                        '<button type="button" class="folder-link-mini-btn danger" data-folder-action="delete-link" data-folder-id="' + escapeHtml(folder.id) + '" data-link-id="' + escapeHtml(link.id) + '" title="Hapus Link"><i class="fa-solid fa-xmark"></i></button>' +
                     '</div>' +
                 '</div>';
             }).join('');
@@ -5183,9 +5262,43 @@
 
                     if (act === 'edit-folder') openFolderModal(fId);
                     else if (act === 'delete-folder') openFolderDeleteConfirm('folder', fId, null);
+                    else if (act === 'open-folder') openFolderDetailModal(fId);
                     else if (act === 'add-link') openFolderLinkModal(fId, null);
                     else if (act === 'edit-link') openFolderLinkModal(fId, lId);
                     else if (act === 'delete-link') openFolderDeleteConfirm('link', fId, lId);
+                });
+            }
+
+            var folderDetailLinksList = document.getElementById('folderDetailLinksList');
+            if (folderDetailLinksList) {
+                folderDetailLinksList.addEventListener('click', function (e) {
+                    var actionBtn = e.target.closest('[data-folder-action]');
+                    if (!actionBtn) return;
+
+                    var act = actionBtn.getAttribute('data-folder-action');
+                    var fId = actionBtn.getAttribute('data-folder-id');
+                    var lId = actionBtn.getAttribute('data-link-id');
+
+                    if (act === 'edit-link') openFolderLinkModal(fId, lId);
+                    else if (act === 'delete-link') openFolderDeleteConfirm('link', fId, lId);
+                });
+            }
+
+            var btnDetailAddLink = document.getElementById('btnDetailAddLink');
+            if (btnDetailAddLink) {
+                btnDetailAddLink.addEventListener('click', function () {
+                    if (state.openedFolderId) {
+                        openFolderLinkModal(state.openedFolderId, null);
+                    }
+                });
+            }
+
+            var btnDetailEditFolder = document.getElementById('btnDetailEditFolder');
+            if (btnDetailEditFolder) {
+                btnDetailEditFolder.addEventListener('click', function () {
+                    if (state.openedFolderId) {
+                        openFolderModal(state.openedFolderId);
+                    }
                 });
             }
 
@@ -5398,6 +5511,12 @@
                                             state.linkFolders = remoteFolders;
                                             localStorage.setItem(FOLDER_STORAGE_KEY, JSON.stringify(remoteFolders));
                                             renderDashboardFolders();
+                                            if (state.openedFolderId) {
+                                                var dm = document.getElementById('folderDetailModal');
+                                                if (dm && dm.classList.contains('active')) {
+                                                    renderFolderDetailModal(state.openedFolderId);
+                                                }
+                                            }
                                         }
                                     } catch (errFolders) {
                                         console.warn("Folder links parse error:", errFolders);
