@@ -1064,9 +1064,7 @@
                             <thead>
                                 <tr>
                                     <th style="width: 45px; text-align: center;">No.</th>
-                                    <th style="width: 140px;">Hari / Tanggal</th>
-                                    <th style="width: 110px;">Jenis</th>
-                                    <th style="width: 220px;">Agenda Rapat</th>
+                                    <th style="width: 150px;">Hari / Tanggal</th>
                                     <th>Deskripsi</th>
                                     <th style="width: 150px; text-align: center;">Aksi</th>
                                 </tr>
@@ -3138,9 +3136,7 @@
 
             tbody.innerHTML = pagedItems.map(function (item, idx) {
                 var rowNumber = startIndex + idx + 1;
-                var badgeClass = item.jenisNotulensi === 'Evaluasi' ? 'badge-evaluasi' : 'badge-kalibrasi';
                 var displayTanggal = item.hariTanggal || item.tanggal || '-';
-                var displayAgenda = item.agenda || item.namaNotulensi || '-';
 
                 var pRows = normalizePembahasanList(item);
                 var deskripsiCellHtml = '';
@@ -3165,11 +3161,6 @@
                 return '<tr>' +
                     '<td style="text-align: center; font-weight: 600; color: var(--text-muted);">' + rowNumber + '</td>' +
                     '<td><div style="font-weight: 600;">' + escapeHtml(displayTanggal) + '</div></td>' +
-                    '<td><span class="badge ' + badgeClass + '">' +
-                        '<i class="fa-solid ' + (item.jenisNotulensi === 'Evaluasi' ? 'fa-check' : 'fa-sliders') + '"></i> ' +
-                        escapeHtml(item.jenisNotulensi || 'Kalibrasi') +
-                    '</span></td>' +
-                    '<td><div style="font-weight: 700; color: var(--text-primary); font-size: 0.95rem;">' + escapeHtml(displayAgenda) + '</div></td>' +
                     '<td>' + deskripsiCellHtml + '</td>' +
                     '<td style="text-align: center;">' +
                         '<div class="action-buttons" style="justify-content: center;">' +
