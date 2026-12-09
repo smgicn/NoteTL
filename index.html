@@ -301,7 +301,6 @@
 
             if (targetId === 'dashboardView' && typeof window.updateDashboardKPIs === 'function') {
                 window.updateDashboardKPIs();
-                window.renderRecentTable();
             } else if (targetId === 'historyView' && typeof window.applySearchAndFilters === 'function') {
                 window.applySearchAndFilters();
             }
@@ -561,34 +560,6 @@
                         <div class="stat-icon amber">
                             <i class="fa-solid fa-users"></i>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Recent Notulensi Table -->
-                <div class="content-card">
-                    <div class="card-header-bar">
-                        <div class="card-header-title">
-                            <i class="fa-solid fa-clock" style="color: var(--primary);"></i>
-                            <span>Notulensi Terbaru</span>
-                        </div>
-                        <button type="button" class="btn btn-sm btn-outline" onclick="navigateTo('historyView');">Lihat Semua Riwayat</button>
-                    </div>
-                    <div class="table-responsive">
-                        <table class="custom-table">
-                            <thead>
-                                <tr>
-                                    <th>Hari / Tanggal</th>
-                                    <th>Jenis</th>
-                                    <th>Agenda Rapat</th>
-                                    <th>Notulen</th>
-                                    <th>Peserta</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody id="recentNotulensiTableBody">
-                                <!-- Populated dynamically -->
-                            </tbody>
-                        </table>
                     </div>
                 </div>
             </section>
@@ -3469,48 +3440,6 @@
             if (pEl) pEl.textContent = totalPeserta;
         };
 
-        window.renderRecentTable = function () {
-            var tbody = document.getElementById('recentNotulensiTableBody');
-            if (!tbody) return;
-
-            var recentItems = state.notulensiList.slice(0, 5);
-            if (recentItems.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 32px; color: var(--text-muted);"><i class="fa-solid fa-folder-open" style="font-size: 1.5rem; display: block; margin-bottom: 8px;"></i>Belum ada notulensi yang disimpan.</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = recentItems.map(function (item) {
-                var badgeClass = item.jenisNotulensi === 'Evaluasi' ? 'badge-evaluasi' : 'badge-kalibrasi';
-                var pesertaCount = (item.peserta || []).length;
-                return '<tr>' +
-                    '<td style="font-weight: 600;">' + escapeHtml(item.hariTanggal || item.tanggal || '-') + '</td>' +
-                    '<td><span class="badge ' + badgeClass + '">' + escapeHtml(item.jenisNotulensi || 'Kalibrasi') + '</span></td>' +
-                    '<td style="font-weight: 700;">' + escapeHtml(item.agenda || item.namaNotulensi || '-') + '</td>' +
-                    '<td>' + escapeHtml(item.notulen || item.pembuatNotulensi || '-') + '</td>' +
-                    '<td><span class="badge-participants"><i class="fa-solid fa-users"></i> ' + pesertaCount + '</span></td>' +
-                    '<td>' +
-                        '<div class="action-buttons">' +
-                            '<button type="button" class="btn btn-sm btn-outline" data-recent-action="detail" data-id="' + item.id + '"><i class="fa-regular fa-file-lines"></i> Detail</button>' +
-                            '<button type="button" class="btn btn-sm btn-primary" data-recent-action="pdf" data-id="' + item.id + '"><i class="fa-solid fa-file-pdf"></i> PDF</button>' +
-                        '</div>' +
-                    '</td>' +
-                '</tr>';
-            }).join('');
-
-            var btns = tbody.querySelectorAll('button[data-recent-action]');
-            for (var i = 0; i < btns.length; i++) {
-                btns[i].addEventListener('click', function (e) {
-                    var action = e.currentTarget.getAttribute('data-recent-action');
-                    var id = e.currentTarget.getAttribute('data-id');
-                    var item = state.notulensiList.find(function (x) { return x.id === id; });
-                    if (!item) return;
-
-                    if (action === 'detail') openDetailModal(item);
-                    else if (action === 'pdf') generateNotulensiPdf(item);
-                });
-            }
-        };
-
         // ==================================================================
         // BUILD OFFICIAL FORMAL MOM DOCUMENT HTML (KOP SURAT AS REPEATING HEADER)
         // ==================================================================
@@ -3977,7 +3906,6 @@
                 showToast('Notulensi berhasil diperbarui!', 'success', 'Perubahan Disimpan');
                 window.applySearchAndFilters();
                 window.updateDashboardKPIs();
-                window.renderRecentTable();
 
                 if (state.currentDetailItem && state.currentDetailItem.id === id) {
                     openDetailModal(updated);
@@ -4016,7 +3944,6 @@
                 showToast('Notulensi berhasil dihapus dari sistem.', 'info', 'Dihapus');
                 window.applySearchAndFilters();
                 window.updateDashboardKPIs();
-                window.renderRecentTable();
 
                 if (state.currentDetailItem && state.currentDetailItem.id === id) {
                     var detailM = document.getElementById('detailModal');
@@ -4575,7 +4502,6 @@
                     showToast('Menyinkronkan data...', 'info');
                     window.applySearchAndFilters();
                     window.updateDashboardKPIs();
-                    window.renderRecentTable();
                 });
             }
 
@@ -4652,7 +4578,6 @@
                     if (Array.isArray(parsed) && parsed.length > 0) {
                         state.notulensiList = parsed;
                         window.updateDashboardKPIs();
-                        window.renderRecentTable();
                         window.applySearchAndFilters();
                     }
                 }
@@ -4684,7 +4609,6 @@
 
 
                             window.updateDashboardKPIs();
-                            window.renderRecentTable();
                             window.applySearchAndFilters();
                         } else {
                             // Cek dokumen legacy app/notulensiData jika collection notulensi belum terisi
@@ -4717,7 +4641,6 @@
 
 
                                 window.updateDashboardKPIs();
-                                window.renderRecentTable();
                                 window.applySearchAndFilters();
                             }).catch(function (legErr) {
                                 console.warn("Legacy check notice:", legErr);
@@ -4745,7 +4668,6 @@
 
 
                                 window.updateDashboardKPIs();
-                                window.renderRecentTable();
                                 window.applySearchAndFilters();
                             }
                         }, function (fbErr) {
