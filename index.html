@@ -640,14 +640,62 @@
                 </div>
 
                 <form id="notulensiForm" class="form-card" novalidate>
-                    
-                    <!-- BAGIAN 1: PENGATURAN KOP SURAT (DAPAT DIUBAH-UBAH SESUAI KEBUTUHAN) -->
-                    <div class="form-section-title">
-                        <span class="section-number">1</span>
-                        <span>Pengaturan Kop Surat Dokumen (Bisa Diubah Sesuai Kebutuhan)</span>
+
+                    <!-- TOOLS TAMPILKAN / SEMBUNYIKAN BAGIAN FORMULIR -->
+                    <div class="form-sections-toolbar" id="formSectionsToolbar">
+                        <div class="form-sections-toolbar-top">
+                            <span class="form-sections-toolbar-label">
+                                <i class="fa-solid fa-sliders" style="color: var(--primary);"></i>
+                                <span>Tampilkan / Sembunyikan Bagian Formulir:</span>
+                            </span>
+                            <div class="form-sections-toolbar-bulk">
+                                <button type="button" class="btn btn-sm btn-outline-primary" id="btnShowAllSections" style="padding: 4px 10px; font-size: 0.78rem;">
+                                    <i class="fa-regular fa-eye"></i> Tampilkan Semua
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline" id="btnHideAllSections" style="padding: 4px 10px; font-size: 0.78rem;">
+                                    <i class="fa-regular fa-eye-slash"></i> Sembunyikan Semua
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-sections-tool-pills">
+                            <button type="button" class="form-section-tool-btn" data-section-tool="1">
+                                <i class="fa-regular fa-eye"></i>
+                                <span>1. Kop Surat Dokumen</span>
+                            </button>
+                            <button type="button" class="form-section-tool-btn" data-section-tool="2">
+                                <i class="fa-regular fa-eye"></i>
+                                <span>2. Identitas &amp; Pelaksanaan Rapat</span>
+                            </button>
+                            <button type="button" class="form-section-tool-btn" data-section-tool="3">
+                                <i class="fa-regular fa-eye"></i>
+                                <span>3. Peserta Meeting</span>
+                            </button>
+                            <button type="button" class="form-section-tool-btn" data-section-tool="4">
+                                <i class="fa-regular fa-eye"></i>
+                                <span>4. Pembahasan &amp; Tindak Lanjut</span>
+                            </button>
+                            <button type="button" class="form-section-tool-btn" data-section-tool="5">
+                                <i class="fa-regular fa-eye"></i>
+                                <span>5. Dokumentasi &amp; Lampiran Foto</span>
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="kop-surat-config-box">
+                    <!-- BAGIAN 1: PENGATURAN KOP SURAT (DAPAT DIUBAH-UBAH SESUAI KEBUTUHAN) -->
+                    <div class="form-collapsible-section" id="createSection1" data-section-id="1">
+                        <div class="form-section-title form-section-collapsible-header" data-section-header="1">
+                            <div class="form-section-header-left">
+                                <span class="section-number">1</span>
+                                <span>Pengaturan Kop Surat Dokumen (Bisa Diubah Sesuai Kebutuhan)</span>
+                            </div>
+                            <button type="button" class="btn-section-toggle" data-section-toggle="1" aria-expanded="true">
+                                <i class="fa-regular fa-eye-slash"></i>
+                                <span>Sembunyikan</span>
+                            </button>
+                        </div>
+
+                        <div class="form-section-body">
+                            <div class="kop-surat-config-box">
                         <div class="form-grid">
                             <div class="form-group col-6">
                                 <label class="form-label" for="kopJudul">
@@ -696,14 +744,24 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- BAGIAN 2: IDENTITAS & PELAKSANAAN RAPAT (DIISI MANUAL) -->
-                    <div class="form-section-title">
-                        <span class="section-number">2</span>
-                        <span>Identitas &amp; Pelaksanaan Rapat (Diisi Manual)</span>
+                        </div>
                     </div>
 
-                    <div class="form-grid">
+                    <!-- BAGIAN 2: IDENTITAS & PELAKSANAAN RAPAT (DIISI MANUAL) -->
+                    <div class="form-collapsible-section" id="createSection2" data-section-id="2">
+                        <div class="form-section-title form-section-collapsible-header" data-section-header="2">
+                            <div class="form-section-header-left">
+                                <span class="section-number">2</span>
+                                <span>Identitas &amp; Pelaksanaan Rapat (Diisi Manual)</span>
+                            </div>
+                            <button type="button" class="btn-section-toggle" data-section-toggle="2" aria-expanded="true">
+                                <i class="fa-regular fa-eye-slash"></i>
+                                <span>Sembunyikan</span>
+                            </button>
+                        </div>
+
+                        <div class="form-section-body">
+                            <div class="form-grid">
                         <!-- Jenis Notulensi -->
                         <div class="form-group col-4">
                             <label class="form-label" for="jenisNotulensi">
@@ -783,14 +841,24 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- BAGIAN 3: PESERTA MEETING (MENTAHAN DROPDOWN & MANUAL INPUT) -->
-                    <div class="form-section-title">
-                        <span class="section-number">3</span>
-                        <span>Peserta Meeting <span class="required-mark">*</span></span>
+                        </div>
                     </div>
 
-                    <div class="peserta-manage-card">
+                    <!-- BAGIAN 3: PESERTA MEETING (MENTAHAN DROPDOWN & MANUAL INPUT) -->
+                    <div class="form-collapsible-section" id="createSection3" data-section-id="3">
+                        <div class="form-section-title form-section-collapsible-header" data-section-header="3">
+                            <div class="form-section-header-left">
+                                <span class="section-number">3</span>
+                                <span>Peserta Meeting <span class="required-mark">*</span></span>
+                            </div>
+                            <button type="button" class="btn-section-toggle" data-section-toggle="3" aria-expanded="true">
+                                <i class="fa-regular fa-eye-slash"></i>
+                                <span>Sembunyikan</span>
+                            </button>
+                        </div>
+
+                        <div class="form-section-body">
+                            <div class="peserta-manage-card">
                         <!-- Mentahan Dropdown Preset Dinamis -->
                         <div class="form-group" style="margin-bottom: 12px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
@@ -849,14 +917,24 @@
                             </table>
                         </div>
                     </div>
-
-                    <!-- BAGIAN 4: PEMBAHASAN, HASIL & TINDAK LANJUT TOP MANAGEMENT -->
-                    <div class="form-section-title" style="margin-top: 26px;">
-                        <span class="section-number">4</span>
-                        <span>Pembahasan, Hasil &amp; Tindak Lanjut Top Management <span class="required-mark">*</span></span>
+                        </div>
                     </div>
 
-                    <div class="peserta-manage-card" style="margin-bottom: 20px;">
+                    <!-- BAGIAN 4: PEMBAHASAN, HASIL & TINDAK LANJUT TOP MANAGEMENT -->
+                    <div class="form-collapsible-section" id="createSection4" data-section-id="4">
+                        <div class="form-section-title form-section-collapsible-header" data-section-header="4">
+                            <div class="form-section-header-left">
+                                <span class="section-number">4</span>
+                                <span>Pembahasan, Hasil &amp; Tindak Lanjut Top Management <span class="required-mark">*</span></span>
+                            </div>
+                            <button type="button" class="btn-section-toggle" data-section-toggle="4" aria-expanded="true">
+                                <i class="fa-regular fa-eye-slash"></i>
+                                <span>Sembunyikan</span>
+                            </button>
+                        </div>
+
+                        <div class="form-section-body">
+                            <div class="peserta-manage-card" style="margin-bottom: 20px;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
                             <div style="font-weight: 600; font-size: 0.9rem; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
                                 <i class="fa-solid fa-list-check" style="color: var(--primary);"></i>
@@ -924,14 +1002,24 @@
                             </button>
                         </div>
                     </div>
-
-                    <!-- BAGIAN 5: DOKUMENTASI & LAMPIRAN FOTO RAPAT (UNGGAH DARI DRIVE) -->
-                    <div class="form-section-title" style="margin-top: 26px;">
-                        <span class="section-number">5</span>
-                        <span>Dokumentasi &amp; Lampiran Foto Rapat (Unggah dari Drive)</span>
+                        </div>
                     </div>
 
-                    <div class="peserta-manage-card" style="margin-bottom: 24px;">
+                    <!-- BAGIAN 5: DOKUMENTASI & LAMPIRAN FOTO RAPAT (UNGGAH DARI DRIVE) -->
+                    <div class="form-collapsible-section" id="createSection5" data-section-id="5">
+                        <div class="form-section-title form-section-collapsible-header" data-section-header="5">
+                            <div class="form-section-header-left">
+                                <span class="section-number">5</span>
+                                <span>Dokumentasi &amp; Lampiran Foto Rapat (Unggah dari Drive)</span>
+                            </div>
+                            <button type="button" class="btn-section-toggle" data-section-toggle="5" aria-expanded="true">
+                                <i class="fa-regular fa-eye-slash"></i>
+                                <span>Sembunyikan</span>
+                            </button>
+                        </div>
+
+                        <div class="form-section-body">
+                            <div class="peserta-manage-card" style="margin-bottom: 24px;">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
                             <div style="font-weight: 600; font-size: 0.92rem; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
                                 <i class="fa-solid fa-camera-retro" style="color: var(--primary);"></i>
@@ -985,6 +1073,8 @@
                         <!-- Gallery Pratinjau Foto Terlampir -->
                         <div id="fotoGalleryContainer" class="foto-gallery-container">
                             <!-- Rendered dynamically -->
+                        </div>
+                    </div>
                         </div>
                     </div>
 
@@ -1762,6 +1852,7 @@
         var PRESET_STORAGE_KEY = "TLNOTE_preset_peserta_cache";
         var FOLDER_STORAGE_KEY = "TLNOTE_link_folders_cache";
         var SHIFT_STORAGE_KEY = "TLNOTE_shift_schedule_cache";
+        var CREATE_SECTIONS_STORAGE_KEY = "TLNOTE_create_sections_state";
 
         // Konfigurasi resmi Firebase tlsmgnote
         var firebaseConfig = {
@@ -4335,6 +4426,7 @@
                 var first = errors[0];
                 var el = document.getElementById(first.fieldId);
                 if (el) {
+                    ensureFormFieldVisible(el);
                     el.classList.add('error');
                     el.focus();
                     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -5191,7 +5283,12 @@
             if (errors.length > 0) {
                 var first = errors[0];
                 var el = document.getElementById(first.fieldId);
-                if (el) { el.classList.add('error'); el.focus(); }
+                if (el) {
+                    ensureFormFieldVisible(el);
+                    el.classList.add('error');
+                    el.focus();
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
                 showToast(first.message, 'warning', 'Lengkapi Formulir');
                 return;
             }
@@ -5455,9 +5552,119 @@
         }
 
         // ==================================================================
+        // FORM CREATE COLLAPSIBLE SECTIONS (TAMPILKAN / SEMBUNYIKAN BAGIAN)
+        // ==================================================================
+        function getCreateSectionsState() {
+            var defaults = { '1': true, '2': true, '3': true, '4': true, '5': true };
+            try {
+                var saved = localStorage.getItem(CREATE_SECTIONS_STORAGE_KEY);
+                if (saved) {
+                    var parsed = JSON.parse(saved);
+                    if (parsed && typeof parsed === 'object') {
+                        ['1', '2', '3', '4', '5'].forEach(function (k) {
+                            if (typeof parsed[k] === 'boolean') defaults[k] = parsed[k];
+                        });
+                    }
+                }
+            } catch (e) {}
+            return defaults;
+        }
+
+        function setCreateSectionVisible(sectionId, visible, persist) {
+            var sec = document.querySelector('.form-collapsible-section[data-section-id="' + sectionId + '"]');
+            if (sec) {
+                sec.classList.toggle('collapsed', !visible);
+                var btn = sec.querySelector('[data-section-toggle="' + sectionId + '"]');
+                if (btn) {
+                    btn.setAttribute('aria-expanded', visible ? 'true' : 'false');
+                    btn.innerHTML = visible
+                        ? '<i class="fa-regular fa-eye-slash"></i> <span>Sembunyikan</span>'
+                        : '<i class="fa-regular fa-eye"></i> <span>Tampilkan</span>';
+                }
+            }
+
+            var toolBtn = document.querySelector('.form-section-tool-btn[data-section-tool="' + sectionId + '"]');
+            if (toolBtn) {
+                toolBtn.classList.toggle('is-hidden', !visible);
+                var iconEl = toolBtn.querySelector('i');
+                if (iconEl) {
+                    iconEl.className = visible ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash';
+                }
+            }
+
+            if (persist !== false) {
+                var st = getCreateSectionsState();
+                st[String(sectionId)] = !!visible;
+                try {
+                    localStorage.setItem(CREATE_SECTIONS_STORAGE_KEY, JSON.stringify(st));
+                } catch (e) {}
+            }
+        }
+
+        function toggleCreateSection(sectionId) {
+            var sec = document.querySelector('.form-collapsible-section[data-section-id="' + sectionId + '"]');
+            if (!sec) return;
+            var isCurrentlyCollapsed = sec.classList.contains('collapsed');
+            setCreateSectionVisible(sectionId, isCurrentlyCollapsed, true);
+        }
+
+        function ensureFormFieldVisible(el) {
+            if (!el) return;
+            var sec = el.closest('.form-collapsible-section');
+            if (sec && sec.classList.contains('collapsed')) {
+                var secId = sec.getAttribute('data-section-id');
+                if (secId) setCreateSectionVisible(secId, true, true);
+            }
+        }
+
+        function initCreateSectionToggles() {
+            var st = getCreateSectionsState();
+            ['1', '2', '3', '4', '5'].forEach(function (k) {
+                setCreateSectionVisible(k, st[k], false);
+            });
+
+            var headers = document.querySelectorAll('[data-section-header]');
+            for (var h = 0; h < headers.length; h++) {
+                headers[h].addEventListener('click', function (e) {
+                    var sId = e.currentTarget.getAttribute('data-section-header');
+                    if (sId) toggleCreateSection(sId);
+                });
+            }
+
+            var toolBtns = document.querySelectorAll('[data-section-tool]');
+            for (var t = 0; t < toolBtns.length; t++) {
+                toolBtns[t].addEventListener('click', function (e) {
+                    var sId = e.currentTarget.getAttribute('data-section-tool');
+                    if (sId) toggleCreateSection(sId);
+                });
+            }
+
+            var btnShowAll = document.getElementById('btnShowAllSections');
+            if (btnShowAll) {
+                btnShowAll.addEventListener('click', function () {
+                    ['1', '2', '3', '4', '5'].forEach(function (k) {
+                        setCreateSectionVisible(k, true, true);
+                    });
+                });
+            }
+
+            var btnHideAll = document.getElementById('btnHideAllSections');
+            if (btnHideAll) {
+                btnHideAll.addEventListener('click', function () {
+                    ['1', '2', '3', '4', '5'].forEach(function (k) {
+                        setCreateSectionVisible(k, false, true);
+                    });
+                });
+            }
+        }
+
+        // ==================================================================
         // INITIALIZATION
         // ==================================================================
         function initApp() {
+            // Inisialisasi Tools Tampilkan / Sembunyikan Bagian Formulir
+            initCreateSectionToggles();
+
             // Inisialisasi Rich Text Formatting Toolbars
             setupRichTextToolbars();
 
