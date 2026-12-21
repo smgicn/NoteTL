@@ -307,6 +307,9 @@
 
             if (targetId === 'dashboardView' && typeof window.updateDashboardKPIs === 'function') {
                 window.updateDashboardKPIs();
+                if (typeof window.refreshShiftFrozenColumns === 'function') {
+                    requestAnimationFrame(function () { window.refreshShiftFrozenColumns(); });
+                }
             } else if (targetId === 'historyView' && typeof window.applySearchAndFilters === 'function') {
                 window.applySearchAndFilters();
             }
@@ -2869,7 +2872,169 @@
 
             displayWrap.innerHTML = bannerHtml +
                 '<div class="shifting-table-scroll-wrap" id="shiftTableScrollWrap">' + safeHtml + '</div>';
+
+            requestAnimationFrame(function () {
+                applyShiftFrozenColumns();
+            });
         }
+
+        function applyShiftFrozenColumns() {
+            var wrap = document.getElementById('shiftTableScrollWrap');
+            if (!wrap) return;
+            var tableEl = wrap.querySelector('table');
+            if (!tableEl || !tableEl.rows || tableEl.rows.length === 0) return;
+
+            var prevScrollLeft = wrap.scrollLeft;
+            wrap.scrollLeft = 0;
+
+            // Reset status sticky sebelumnya agar pengukuran lebar kolom akurat
+            var allCells = tableEl.querySelectorAll('th, td');
+            for (var ac = 0; ac < allCells.length; ac++) {
+                allCells[ac].classList.remove('shift-col-frozen', 'shift-col-frozen-last');
+                allCells[ac].style.position = '';
+                allCells[ac].style.left = '';
+                allCells[ac].style.zIndex = '';
+                allCells[ac].style.borderTopWidth = '';
+                allCells[ac].style.borderLeftWidth = '';
+            }
+
+            // Bangun peta koordinat sel logis (menangani rowspan & colspan dari Excel)
+            var occupied = [];
+            var placements = [];
+            var maxCol = 0;
+            var rows = tableEl.rows;
+
+            for (var r = 0; r < rows.length; r++) {
+                if (!occupied[r]) occupied[r] = [];
+                var c = 0;
+                var cells = rows[r].cells;
+                for (var idx = 0; idx < cells.length; idx++) {
+                    var cell = cells[idx];
+                    while (occupied[r][c]) c++;
+                    var cSpan = Math.max(1, cell.colSpan || 1);
+                    var rSpan = Math.max(1, cell.rowSpan || 1);
+                    for (var dr = 0; dr < rSpan; dr++) {
+                        if (!occupied[r + dr]) occupied[r + dr] = [];
+                        for (var dc = 0; dc < cSpan; dc++) {
+                            occupied[r + dr][c + dc] = true;
+                        }
+                    }
+                    if (c + cSpan > maxCol) maxCol = c + cSpan;
+                    placements.push({ cell: cell, rowIdx: r, colIdx: c, colSpan: cSpan, rowSpan: rSpan });
+                    c += cSpan;
+                }
+            }
+
+            if (placements.length === 0 || maxCol === 0) return;
+
+            // Cegah double-border pada border-collapse: separate
+            for (var bp = 0; bp < placements.length; bp++) {
+                var pBorder = placements[bp];
+                if (pBorder.rowIdx > 0) pBorder.cell.style.borderTopWidth = '0px';
+                if (pBorder.colIdx > 0) pBorder.cell.style.borderLeftWidth = '0px';
+            }
+
+            // Tentukan jumlah kolom kiri yang dibekukan agar Nomor & Nama tetap terlihat
+            var freezeCount = 0;
+            var namaCol = -1;
+            var noCol = -1;
+            for (var hp = 0; hp < placements.length; hp++) {
+                var ph = placements[hp];
+                if (ph.rowIdx > 3) continue;
+                var txt = (ph.cell.textContent || '').replace(/\s+/g, ' ').trim();
+                if (/\bnama\b/i.test(txt) && ph.colIdx <= 1 && ph.colSpan === 1) {
+                    if (ph.colIdx > namaCol) namaCol = ph.colIdx;
+                } else if (/^no\.?$/i.test(txt) && ph.colIdx === 0 && ph.colSpan === 1) {
+                    noCol = ph.colIdx;
+                }
+            }
+
+            if (namaCol !== -1) {
+                freezeCount = namaCol + 1;
+            } else if (noCol !== -1) {
+                freezeCount = Math.min(maxCol, noCol + 2);
+            } else {
+                freezeCount = (maxCol >= 2) ? 2 : 1;
+            }
+            if (freezeCount >= maxCol && maxCol > 1) {
+                freezeCount = maxCol - 1;
+            }
+
+            // Ukur posisi left tiap kolom secara presisi dari DOM yang tampil
+            var baseLeft = null;
+            for (var fp = 0; fp < placements.length; fp++) {
+                if (placements[fp].colIdx === 0) {
+                    var r0 = placements[fp].cell.getBoundingClientRect();
+                    if (r0.width > 0) {
+                        baseLeft = r0.left;
+                        break;
+                    }
+                }
+            }
+
+            // Jika tabel sedang tersembunyi (display: none), tunda sampai terlihat
+            if (baseLeft === null) {
+                wrap.scrollLeft = prevScrollLeft;
+                return;
+            }
+
+            var colLefts = [0];
+            for (var fc = 1; fc < freezeCount; fc++) {
+                var foundLeft = null;
+                for (var lp = 0; lp < placements.length; lp++) {
+                    if (placements[lp].colIdx === fc && placements[lp].colSpan === 1) {
+                        var rc = placements[lp].cell.getBoundingClientRect();
+                        if (rc.width > 0) {
+                            foundLeft = Math.round((rc.left - baseLeft) * 100) / 100;
+                            break;
+                        }
+                    }
+                }
+                if (foundLeft === null) {
+                    // Fallback jika kolom sebelumnya atau kolom ini memakai colspan
+                    var prevCellWidth = 0;
+                    for (var wp = 0; wp < placements.length; wp++) {
+                        if (placements[wp].colIdx === fc - 1 && placements[wp].colSpan === 1) {
+                            prevCellWidth = placements[wp].cell.getBoundingClientRect().width;
+                            break;
+                        }
+                    }
+                    foundLeft = colLefts[fc - 1] + prevCellWidth;
+                }
+                colLefts[fc] = foundLeft;
+            }
+
+            // Terapkan sticky pada seluruh sel di dalam kolom yang dibekukan
+            for (var sp = 0; sp < placements.length; sp++) {
+                var p = placements[sp];
+                if (p.colIdx < freezeCount && (p.colIdx + p.colSpan) <= freezeCount) {
+                    var cs = window.getComputedStyle(p.cell);
+                    var bg = cs.backgroundColor;
+                    if (!bg || bg === 'transparent' || bg === 'rgba(0, 0, 0, 0)') {
+                        var rowBg = p.cell.parentElement ? window.getComputedStyle(p.cell.parentElement).backgroundColor : '';
+                        if (rowBg && rowBg !== 'transparent' && rowBg !== 'rgba(0, 0, 0, 0)') {
+                            p.cell.style.backgroundColor = rowBg;
+                        } else {
+                            p.cell.style.backgroundColor = (p.cell.tagName.toLowerCase() === 'th') ? '#F8FAFC' : '#FFFFFF';
+                        }
+                    }
+                    if (!cs.borderRightStyle || cs.borderRightStyle === 'none') {
+                        p.cell.style.borderRight = '1px solid #94A3B8';
+                    }
+
+                    p.cell.classList.add('shift-col-frozen');
+                    if (p.colIdx + p.colSpan === freezeCount) {
+                        p.cell.classList.add('shift-col-frozen-last');
+                    }
+                    p.cell.style.position = 'sticky';
+                    p.cell.style.left = (colLefts[p.colIdx] || 0) + 'px';
+                    p.cell.style.zIndex = (p.rowIdx < 3 ? '4' : '3');
+                }
+            }
+
+            wrap.scrollLeft = prevScrollLeft;
+        }
+        window.refreshShiftFrozenColumns = applyShiftFrozenColumns;
 
         function updateShiftEditorEmptyState() {
             var editor = document.getElementById('shiftPasteEditor');
@@ -2969,7 +3134,10 @@
 
             if (navigator.clipboard && typeof ClipboardItem !== 'undefined') {
                 try {
-                    var htmlBlob = new Blob([tableEl.outerHTML], { type: 'text/html' });
+                    var cleanHtml = (state.shiftSchedule && state.shiftSchedule.tableHtml)
+                        ? sanitizeShiftTableHtml(state.shiftSchedule.tableHtml)
+                        : tableEl.outerHTML;
+                    var htmlBlob = new Blob([cleanHtml], { type: 'text/html' });
                     var textBlob = new Blob([tsv], { type: 'text/plain' });
                     navigator.clipboard.write([
                         new ClipboardItem({ 'text/html': htmlBlob, 'text/plain': textBlob })
@@ -6006,6 +6174,20 @@
             var btnDelShift = document.getElementById('btnDeleteShiftSchedule');
             if (btnDelShift) {
                 btnDelShift.addEventListener('click', handleClearSavedShiftSchedule);
+            }
+
+            var shiftResizeTimer = null;
+            window.addEventListener('resize', function () {
+                clearTimeout(shiftResizeTimer);
+                shiftResizeTimer = setTimeout(function () {
+                    applyShiftFrozenColumns();
+                }, 120);
+            });
+
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(function () {
+                    applyShiftFrozenColumns();
+                });
             }
 
             // 1. Baca cache lokal dulu
