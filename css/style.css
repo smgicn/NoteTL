@@ -3405,3 +3405,77 @@ html.is-authenticated #authGateOverlay {
     flex-wrap: wrap;
     margin-bottom: 8px;
 }
+
+/* ==========================================================================
+   COLLAPSIBLE HEADINGS (BUAT NOTULENSI)
+   ========================================================================== */
+.form-heading-section {
+    margin-bottom: 24px;
+}
+
+.form-heading-section.is-collapsed {
+    margin-bottom: 14px;
+}
+
+.form-section-title.form-heading-collapsible {
+    cursor: pointer;
+    user-select: none;
+    justify-content: space-between;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    padding: 8px 10px 10px;
+    border-radius: var(--radius-sm);
+}
+
+.form-section-title.form-heading-collapsible:hover {
+    background-color: #F8FAFC;
+    border-bottom-color: var(--primary);
+}
+
+.form-heading-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+}
+
+.section-arrow-icon {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    transition: transform 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    flex-shrink: 0;
+}
+
+.form-section-title.form-heading-collapsible:hover .section-arrow-icon {
+    color: var(--primary);
+    background-color: var(--primary-light);
+}
+
+.form-heading-section.is-collapsed .section-arrow-icon {
+    transform: rotate(-90deg);
+    color: var(--primary);
+}
+
+.form-heading-section.is-collapsed .form-section-title.form-heading-collapsible {
+    margin-bottom: 0;
+}
+
+.form-section-content {
+    display: block;
+}
+
+.form-heading-section.is-collapsed .form-section-content {
+    display: none;
+}
+
+.form-section-content > .kop-surat-config-box,
+.form-section-content > .form-grid,
+.form-section-content > .peserta-manage-card {
+    margin-bottom: 0 !important;
+}

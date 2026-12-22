@@ -642,12 +642,17 @@
                 <form id="notulensiForm" class="form-card" novalidate>
                     
                     <!-- BAGIAN 1: PENGATURAN KOP SURAT (DAPAT DIUBAH-UBAH SESUAI KEBUTUHAN) -->
-                    <div class="form-section-title">
-                        <span class="section-number">1</span>
-                        <span>Pengaturan Kop Surat Dokumen (Bisa Diubah Sesuai Kebutuhan)</span>
-                    </div>
+                    <div class="form-heading-section" data-heading-section="1">
+                        <div class="form-section-title form-heading-collapsible" data-toggle-section="1" role="button" tabindex="0" aria-expanded="true" title="Klik untuk menyembunyikan atau menampilkan bagian ini">
+                            <div class="form-heading-left">
+                                <span class="section-number">1</span>
+                                <span>Pengaturan Kop Surat Dokumen (Bisa Diubah Sesuai Kebutuhan)</span>
+                            </div>
+                            <span class="section-arrow-icon" aria-hidden="true">&#9660;</span>
+                        </div>
 
-                    <div class="kop-surat-config-box">
+                        <div class="form-section-content">
+                            <div class="kop-surat-config-box">
                         <div class="form-grid">
                             <div class="form-group col-6">
                                 <label class="form-label" for="kopJudul">
@@ -696,14 +701,21 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- BAGIAN 2: IDENTITAS & PELAKSANAAN RAPAT (DIISI MANUAL) -->
-                    <div class="form-section-title">
-                        <span class="section-number">2</span>
-                        <span>Identitas &amp; Pelaksanaan Rapat (Diisi Manual)</span>
+                        </div>
                     </div>
 
-                    <div class="form-grid">
+                    <!-- BAGIAN 2: IDENTITAS & PELAKSANAAN RAPAT (DIISI MANUAL) -->
+                    <div class="form-heading-section" data-heading-section="2">
+                        <div class="form-section-title form-heading-collapsible" data-toggle-section="2" role="button" tabindex="0" aria-expanded="true" title="Klik untuk menyembunyikan atau menampilkan bagian ini">
+                            <div class="form-heading-left">
+                                <span class="section-number">2</span>
+                                <span>Identitas &amp; Pelaksanaan Rapat (Diisi Manual)</span>
+                            </div>
+                            <span class="section-arrow-icon" aria-hidden="true">&#9660;</span>
+                        </div>
+
+                        <div class="form-section-content">
+                            <div class="form-grid">
                         <!-- Jenis Notulensi -->
                         <div class="form-group col-4">
                             <label class="form-label" for="jenisNotulensi">
@@ -783,14 +795,21 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- BAGIAN 3: PESERTA MEETING (MENTAHAN DROPDOWN & MANUAL INPUT) -->
-                    <div class="form-section-title">
-                        <span class="section-number">3</span>
-                        <span>Peserta Meeting <span class="required-mark">*</span></span>
+                        </div>
                     </div>
 
-                    <div class="peserta-manage-card">
+                    <!-- BAGIAN 3: PESERTA MEETING (MENTAHAN DROPDOWN & MANUAL INPUT) -->
+                    <div class="form-heading-section" data-heading-section="3">
+                        <div class="form-section-title form-heading-collapsible" data-toggle-section="3" role="button" tabindex="0" aria-expanded="true" title="Klik untuk menyembunyikan atau menampilkan bagian ini">
+                            <div class="form-heading-left">
+                                <span class="section-number">3</span>
+                                <span>Peserta Meeting <span class="required-mark">*</span></span>
+                            </div>
+                            <span class="section-arrow-icon" aria-hidden="true">&#9660;</span>
+                        </div>
+
+                        <div class="form-section-content">
+                            <div class="peserta-manage-card">
                         <!-- Mentahan Dropdown Preset Dinamis -->
                         <div class="form-group" style="margin-bottom: 12px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 6px;">
@@ -849,14 +868,21 @@
                             </table>
                         </div>
                     </div>
-
-                    <!-- BAGIAN 4: PEMBAHASAN, HASIL & TINDAK LANJUT TOP MANAGEMENT -->
-                    <div class="form-section-title" style="margin-top: 26px;">
-                        <span class="section-number">4</span>
-                        <span>Pembahasan, Hasil &amp; Tindak Lanjut Top Management <span class="required-mark">*</span></span>
+                        </div>
                     </div>
 
-                    <div class="peserta-manage-card" style="margin-bottom: 20px;">
+                    <!-- BAGIAN 4: PEMBAHASAN, HASIL & TINDAK LANJUT TOP MANAGEMENT -->
+                    <div class="form-heading-section" data-heading-section="4">
+                        <div class="form-section-title form-heading-collapsible" data-toggle-section="4" role="button" tabindex="0" aria-expanded="true" title="Klik untuk menyembunyikan atau menampilkan bagian ini">
+                            <div class="form-heading-left">
+                                <span class="section-number">4</span>
+                                <span>Pembahasan, Hasil &amp; Tindak Lanjut Top Management <span class="required-mark">*</span></span>
+                            </div>
+                            <span class="section-arrow-icon" aria-hidden="true">&#9660;</span>
+                        </div>
+
+                        <div class="form-section-content">
+                            <div class="peserta-manage-card">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
                             <div style="font-weight: 600; font-size: 0.9rem; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
                                 <i class="fa-solid fa-list-check" style="color: var(--primary);"></i>
@@ -924,14 +950,21 @@
                             </button>
                         </div>
                     </div>
-
-                    <!-- BAGIAN 5: DOKUMENTASI & LAMPIRAN FOTO RAPAT (UNGGAH DARI DRIVE) -->
-                    <div class="form-section-title" style="margin-top: 26px;">
-                        <span class="section-number">5</span>
-                        <span>Dokumentasi &amp; Lampiran Foto Rapat (Unggah dari Drive)</span>
+                        </div>
                     </div>
 
-                    <div class="peserta-manage-card" style="margin-bottom: 24px;">
+                    <!-- BAGIAN 5: DOKUMENTASI & LAMPIRAN FOTO RAPAT (UNGGAH DARI DRIVE) -->
+                    <div class="form-heading-section" data-heading-section="5">
+                        <div class="form-section-title form-heading-collapsible" data-toggle-section="5" role="button" tabindex="0" aria-expanded="true" title="Klik untuk menyembunyikan atau menampilkan bagian ini">
+                            <div class="form-heading-left">
+                                <span class="section-number">5</span>
+                                <span>Dokumentasi &amp; Lampiran Foto Rapat (Unggah dari Drive)</span>
+                            </div>
+                            <span class="section-arrow-icon" aria-hidden="true">&#9660;</span>
+                        </div>
+
+                        <div class="form-section-content">
+                            <div class="peserta-manage-card">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
                             <div style="font-weight: 600; font-size: 0.92rem; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
                                 <i class="fa-solid fa-camera-retro" style="color: var(--primary);"></i>
@@ -985,6 +1018,8 @@
                         <!-- Gallery Pratinjau Foto Terlampir -->
                         <div id="fotoGalleryContainer" class="foto-gallery-container">
                             <!-- Rendered dynamically -->
+                        </div>
+                    </div>
                         </div>
                     </div>
 
@@ -4335,6 +4370,7 @@
                 var first = errors[0];
                 var el = document.getElementById(first.fieldId);
                 if (el) {
+                    expandFormHeadingForElement(el);
                     el.classList.add('error');
                     el.focus();
                     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -5191,7 +5227,12 @@
             if (errors.length > 0) {
                 var first = errors[0];
                 var el = document.getElementById(first.fieldId);
-                if (el) { el.classList.add('error'); el.focus(); }
+                if (el) {
+                    expandFormHeadingForElement(el);
+                    el.classList.add('error');
+                    el.focus();
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
                 showToast(first.message, 'warning', 'Lengkapi Formulir');
                 return;
             }
@@ -5457,7 +5498,42 @@
         // ==================================================================
         // INITIALIZATION
         // ==================================================================
+        function expandFormHeadingForElement(el) {
+            if (!el) return;
+            var sec = el.closest('.form-heading-section');
+            if (sec && sec.classList.contains('is-collapsed')) {
+                sec.classList.remove('is-collapsed');
+                var header = sec.querySelector('[data-toggle-section]');
+                if (header) header.setAttribute('aria-expanded', 'true');
+            }
+        }
+
+        function initFormHeadingCollapsibles() {
+            var headings = document.querySelectorAll('.form-heading-collapsible[data-toggle-section]');
+            for (var i = 0; i < headings.length; i++) {
+                (function (hdr) {
+                    function toggleHeading() {
+                        var sec = hdr.closest('.form-heading-section');
+                        if (!sec) return;
+                        var collapsed = sec.classList.toggle('is-collapsed');
+                        hdr.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+                    }
+
+                    hdr.addEventListener('click', toggleHeading);
+                    hdr.addEventListener('keydown', function (e) {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            toggleHeading();
+                        }
+                    });
+                })(headings[i]);
+            }
+        }
+
         function initApp() {
+            // Inisialisasi Heading Collapsible (▼) pada Buat Notulensi
+            initFormHeadingCollapsibles();
+
             // Inisialisasi Rich Text Formatting Toolbars
             setupRichTextToolbars();
 
