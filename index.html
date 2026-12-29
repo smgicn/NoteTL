@@ -642,8 +642,8 @@
                 <form id="notulensiForm" class="form-card" novalidate>
                     
                     <!-- BAGIAN 1: PENGATURAN KOP SURAT (DAPAT DIUBAH-UBAH SESUAI KEBUTUHAN) -->
-                    <div class="form-heading-section" data-heading-section="1">
-                        <div class="form-section-title form-heading-collapsible" data-toggle-section="1" role="button" tabindex="0" aria-expanded="true" title="Klik untuk menyembunyikan atau menampilkan bagian ini">
+                    <div class="form-heading-section is-collapsed" data-heading-section="1">
+                        <div class="form-section-title form-heading-collapsible" data-toggle-section="1" role="button" tabindex="0" aria-expanded="false" title="Klik untuk menampilkan atau menyembunyikan bagian ini">
                             <div class="form-heading-left">
                                 <span class="section-number">1</span>
                                 <span>Pengaturan Kop Surat Dokumen (Bisa Diubah Sesuai Kebutuhan)</span>
@@ -705,8 +705,8 @@
                     </div>
 
                     <!-- BAGIAN 2: IDENTITAS & PELAKSANAAN RAPAT (DIISI MANUAL) -->
-                    <div class="form-heading-section" data-heading-section="2">
-                        <div class="form-section-title form-heading-collapsible" data-toggle-section="2" role="button" tabindex="0" aria-expanded="true" title="Klik untuk menyembunyikan atau menampilkan bagian ini">
+                    <div class="form-heading-section is-collapsed" data-heading-section="2">
+                        <div class="form-section-title form-heading-collapsible" data-toggle-section="2" role="button" tabindex="0" aria-expanded="false" title="Klik untuk menampilkan atau menyembunyikan bagian ini">
                             <div class="form-heading-left">
                                 <span class="section-number">2</span>
                                 <span>Identitas &amp; Pelaksanaan Rapat (Diisi Manual)</span>
@@ -799,8 +799,8 @@
                     </div>
 
                     <!-- BAGIAN 3: PESERTA MEETING (MENTAHAN DROPDOWN & MANUAL INPUT) -->
-                    <div class="form-heading-section" data-heading-section="3">
-                        <div class="form-section-title form-heading-collapsible" data-toggle-section="3" role="button" tabindex="0" aria-expanded="true" title="Klik untuk menyembunyikan atau menampilkan bagian ini">
+                    <div class="form-heading-section is-collapsed" data-heading-section="3">
+                        <div class="form-section-title form-heading-collapsible" data-toggle-section="3" role="button" tabindex="0" aria-expanded="false" title="Klik untuk menampilkan atau menyembunyikan bagian ini">
                             <div class="form-heading-left">
                                 <span class="section-number">3</span>
                                 <span>Peserta Meeting <span class="required-mark">*</span></span>
@@ -872,8 +872,8 @@
                     </div>
 
                     <!-- BAGIAN 4: PEMBAHASAN, HASIL & TINDAK LANJUT TOP MANAGEMENT -->
-                    <div class="form-heading-section" data-heading-section="4">
-                        <div class="form-section-title form-heading-collapsible" data-toggle-section="4" role="button" tabindex="0" aria-expanded="true" title="Klik untuk menyembunyikan atau menampilkan bagian ini">
+                    <div class="form-heading-section is-collapsed" data-heading-section="4">
+                        <div class="form-section-title form-heading-collapsible" data-toggle-section="4" role="button" tabindex="0" aria-expanded="false" title="Klik untuk menampilkan atau menyembunyikan bagian ini">
                             <div class="form-heading-left">
                                 <span class="section-number">4</span>
                                 <span>Pembahasan, Hasil &amp; Tindak Lanjut Top Management <span class="required-mark">*</span></span>
@@ -954,8 +954,8 @@
                     </div>
 
                     <!-- BAGIAN 5: DOKUMENTASI & LAMPIRAN FOTO RAPAT (UNGGAH DARI DRIVE) -->
-                    <div class="form-heading-section" data-heading-section="5">
-                        <div class="form-section-title form-heading-collapsible" data-toggle-section="5" role="button" tabindex="0" aria-expanded="true" title="Klik untuk menyembunyikan atau menampilkan bagian ini">
+                    <div class="form-heading-section is-collapsed" data-heading-section="5">
+                        <div class="form-section-title form-heading-collapsible" data-toggle-section="5" role="button" tabindex="0" aria-expanded="false" title="Klik untuk menampilkan atau menyembunyikan bagian ini">
                             <div class="form-heading-left">
                                 <span class="section-number">5</span>
                                 <span>Dokumentasi &amp; Lampiran Foto Rapat (Unggah dari Drive)</span>
@@ -4239,6 +4239,8 @@
 
             var errEls = document.querySelectorAll('.form-control.error');
             for (var i = 0; i < errEls.length; i++) errEls[i].classList.remove('error');
+
+            collapseAllCreateFormHeadings();
         }
 
         function getFormData() {
@@ -5498,6 +5500,15 @@
         // ==================================================================
         // INITIALIZATION
         // ==================================================================
+        function collapseAllCreateFormHeadings() {
+            var sections = document.querySelectorAll('.form-heading-section');
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].classList.add('is-collapsed');
+                var header = sections[i].querySelector('[data-toggle-section]');
+                if (header) header.setAttribute('aria-expanded', 'false');
+            }
+        }
+
         function expandFormHeadingForElement(el) {
             if (!el) return;
             var sec = el.closest('.form-heading-section');
