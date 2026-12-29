@@ -1,46 +1,47 @@
 /* ==========================================================================
    NOTULENSI DIGITAL - DESIGN SYSTEM & STYLESHEET
-   Brand Colors: Primary #0A66FF | White #FFFFFF | Gray #F8FAFC / #E2E8F0
+   Brand Colors: Navy #142D4E | Teal #079B9A | Soft Teal #EAF5F5 | Bg #F5F7FA | Card #FFFFFF
    Typography: Inter, Google Sans, system-ui
    ========================================================================== */
 
 :root {
-    --primary: #0A66FF;
-    --primary-hover: #0052CC;
-    --primary-light: #EBF2FF;
-    --primary-border: #BCD5FF;
-    --primary-glow: rgba(10, 102, 255, 0.15);
+    --brand-navy: #142D4E;
+    --primary: #079B9A;
+    --primary-hover: #057E7D;
+    --primary-light: #EAF5F5;
+    --primary-border: #B3E0DF;
+    --primary-glow: rgba(7, 155, 154, 0.16);
 
-    --evaluasi-color: #0A66FF;
-    --evaluasi-bg: #EBF2FF;
-    --kalibrasi-color: #8B5CF6;
-    --kalibrasi-bg: #F3E8FF;
+    --evaluasi-color: #079B9A;
+    --evaluasi-bg: #EAF5F5;
+    --kalibrasi-color: #7E6BC4;
+    --kalibrasi-bg: #F3F0FA;
 
-    --success: #10B981;
-    --success-light: #ECFDF5;
-    --warning: #F59E0B;
-    --warning-light: #FEF3C7;
+    --success: #168F7A;
+    --success-light: #EAF5F5;
+    --warning: #D48C46;
+    --warning-light: #FEF6EE;
     --danger: #EF4444;
     --danger-light: #FEF2F2;
 
-    --bg-main: #F8FAFC;
+    --bg-main: #F5F7FA;
     --bg-card: #FFFFFF;
     --bg-input: #FFFFFF;
-    --bg-hover: #F1F5F9;
+    --bg-hover: #EAF5F5;
 
-    --text-primary: #0F172A;
+    --text-primary: #142D4E;
     --text-secondary: #475569;
     --text-muted: #94A3B8;
     --text-white: #FFFFFF;
 
     --border-color: #E2E8F0;
-    --border-focus: #0A66FF;
+    --border-focus: #079B9A;
 
-    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --shadow-sm: 0 2px 6px -1px rgba(0, 0, 0, 0.05), 0 1px 3px -1px rgba(0, 0, 0, 0.03);
-    --shadow-md: 0 6px 16px -2px rgba(10, 102, 255, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04);
-    --shadow-lg: 0 14px 28px -4px rgba(10, 102, 255, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.05);
-    --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+    --shadow-xs: 0 1px 2px 0 rgba(20, 45, 78, 0.05);
+    --shadow-sm: 0 2px 6px -1px rgba(20, 45, 78, 0.05), 0 1px 3px -1px rgba(20, 45, 78, 0.03);
+    --shadow-md: 0 6px 16px -2px rgba(7, 155, 154, 0.10), 0 2px 6px -1px rgba(20, 45, 78, 0.04);
+    --shadow-lg: 0 14px 28px -4px rgba(20, 45, 78, 0.14), 0 4px 10px -2px rgba(20, 45, 78, 0.05);
+    --shadow-card: 0 4px 20px -2px rgba(20, 45, 78, 0.06);
 
     --radius-sm: 8px;
     --radius-md: 12px;
@@ -127,14 +128,14 @@ body {
 .brand-icon {
     width: 44px;
     height: 44px;
-    background: linear-gradient(135deg, #0A66FF 0%, #0044B2 100%);
+    background: linear-gradient(135deg, #142D4E 0%, #079B9A 100%);
     color: white;
     border-radius: var(--radius-md);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.25rem;
-    box-shadow: 0 4px 10px rgba(10, 102, 255, 0.3);
+    box-shadow: 0 4px 10px rgba(7, 155, 154, 0.25);
 }
 
 .brand-info {
@@ -146,7 +147,7 @@ body {
 .brand-title {
     font-size: 1.35rem;
     font-weight: 800;
-    color: #0F172A;
+    color: #142D4E;
     letter-spacing: -0.5px;
     display: flex;
     align-items: center;
@@ -180,7 +181,7 @@ body {
     padding: 10px 18px;
     border-radius: var(--radius-md);
     text-decoration: none;
-    color: var(--text-secondary);
+    color: #142D4E;
     font-size: 0.95rem;
     font-weight: 600;
     transition: var(--transition);
@@ -403,7 +404,7 @@ body {
 
 /* Quick Actions Card */
 .quick-action-banner {
-    background: linear-gradient(135deg, #0A66FF 0%, #004dc7 100%);
+    background: linear-gradient(135deg, #142D4E 0%, #079B9A 100%);
     border-radius: var(--radius-xl);
     padding: 32px;
     color: white;
@@ -496,12 +497,12 @@ body {
 .btn-primary {
     background-color: var(--primary);
     color: white;
-    box-shadow: 0 4px 12px rgba(10, 102, 255, 0.25);
+    box-shadow: 0 4px 12px rgba(7, 155, 154, 0.25);
 }
 
 .btn-primary:hover {
     background-color: var(--primary-hover);
-    box-shadow: 0 6px 16px rgba(10, 102, 255, 0.35);
+    box-shadow: 0 6px 16px rgba(7, 155, 154, 0.35);
 }
 
 .btn-white {
@@ -511,7 +512,7 @@ body {
 }
 
 .btn-white:hover {
-    background-color: #F8FAFC;
+    background-color: var(--primary-light);
     transform: translateY(-1px);
 }
 
@@ -1236,8 +1237,8 @@ mark.search-match.search-match-next {
 }
 
 .custom-table th {
-    background-color: #F8FAFC;
-    color: var(--text-secondary);
+    background-color: var(--primary-light);
+    color: #142D4E;
     font-weight: 700;
     font-size: 0.8rem;
     text-transform: uppercase;
@@ -1259,7 +1260,7 @@ mark.search-match.search-match-next {
 }
 
 .custom-table tbody tr:hover {
-    background-color: #F8FAFC;
+    background-color: var(--primary-light);
 }
 
 /* Badges */
@@ -1758,7 +1759,7 @@ mark.search-match.search-match-next {
 }
 
 .pdf-header {
-    border-bottom: 3px double #0A66FF;
+    border-bottom: 3px double #142D4E;
     padding-bottom: 16px;
     margin-bottom: 24px;
     display: flex;
@@ -1769,7 +1770,7 @@ mark.search-match.search-match-next {
 .pdf-company-name {
     font-size: 20px;
     font-weight: 800;
-    color: #0A66FF;
+    color: #142D4E;
     letter-spacing: -0.5px;
 }
 
@@ -1803,7 +1804,7 @@ mark.search-match.search-match-next {
 .pdf-section-title {
     font-size: 13px;
     font-weight: 700;
-    color: #0A66FF;
+    color: #142D4E;
     margin: 16px 0 8px;
     text-transform: uppercase;
     border-bottom: 1px solid #E2E8F0;
@@ -2068,7 +2069,7 @@ html.is-authenticated #authGateOverlay {
     left: 0;
     right: 0;
     height: 5px;
-    background: linear-gradient(90deg, #F97316 0%, #EA580C 35%, #0A66FF 100%);
+    background: linear-gradient(90deg, #142D4E 0%, #079B9A 100%);
 }
 
 @keyframes authCardIn {
@@ -2181,12 +2182,12 @@ html.is-authenticated #authGateOverlay {
 
 .auth-input:focus {
     background: #FFFFFF;
-    border-color: #0A66FF;
-    box-shadow: 0 0 0 4px rgba(10, 102, 255, 0.12);
+    border-color: #079B9A;
+    box-shadow: 0 0 0 4px rgba(7, 155, 154, 0.14);
 }
 
 .auth-input-group:focus-within .auth-icon-left {
-    color: #0A66FF;
+    color: #079B9A;
 }
 
 .auth-toggle-pwd {
@@ -2223,7 +2224,7 @@ html.is-authenticated #authGateOverlay {
 }
 
 .auth-checkbox-label input[type="checkbox"] {
-    accent-color: #0A66FF;
+    accent-color: #079B9A;
     width: 16px;
     height: 16px;
     cursor: pointer;
@@ -2249,20 +2250,20 @@ html.is-authenticated #authGateOverlay {
     gap: 10px;
     width: 100%;
     padding: 13px 20px;
-    background: linear-gradient(135deg, #0A66FF 0%, #0052CC 100%);
+    background: linear-gradient(135deg, #142D4E 0%, #079B9A 100%);
     color: #FFFFFF;
     border: none;
     border-radius: 12px;
     font-size: 0.96rem;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(10, 102, 255, 0.35);
+    box-shadow: 0 4px 14px rgba(7, 155, 154, 0.35);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn-auth-submit:hover {
-    background: linear-gradient(135deg, #0052CC 0%, #003D99 100%);
-    box-shadow: 0 6px 20px rgba(10, 102, 255, 0.45);
+    background: linear-gradient(135deg, #0F233D 0%, #057E7D 100%);
+    box-shadow: 0 6px 20px rgba(7, 155, 154, 0.45);
     transform: translateY(-1px);
 }
 
@@ -3207,13 +3208,13 @@ html.is-authenticated #authGateOverlay {
 .folder-preview-box {
     margin-top: 14px;
     border: 1px solid var(--border-color);
-    border-top: 4px solid #0A66FF;
+    border-top: 4px solid #168F7A;
     border-radius: var(--radius-md);
     padding: 12px 14px;
     display: flex;
     align-items: center;
     gap: 12px;
-    background: #F8FAFC;
+    background: #EAF5F5;
 }
 
 @media (max-width: 768px) {
@@ -3427,7 +3428,7 @@ html.is-authenticated #authGateOverlay {
 }
 
 .form-section-title.form-heading-collapsible:hover {
-    background-color: #F8FAFC;
+    background-color: var(--primary-light);
     border-bottom-color: var(--primary);
 }
 
